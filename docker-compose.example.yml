@@ -1,0 +1,18 @@
+services:
+  rcon-web:
+    build: .
+    container_name: rcon-web
+    restart: unless-stopped
+    environment:
+      RCON_HOST: purpur
+      RCON_PORT: "25575"
+      RCON_PASSWORD: "change-me"
+      LOG_FILE: /mc-data/logs/latest.log
+    volumes:
+      - /path/to/minecraft/data:/mc-data:ro
+    networks:
+      - caddynet
+
+networks:
+  caddynet:
+    external: true
